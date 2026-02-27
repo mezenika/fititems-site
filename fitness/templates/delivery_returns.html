@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Delivery & Returns — FitStore{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width: 980px;">
+    <div class="panel">
+      <h1 class="section__title">Delivery & Returns</h1>
+
+      <div class="panel" style="margin-top: 14px;">
+        <h3>Delivery</h3>
+        <ul class="list">
+          <li><strong>Standard delivery:</strong> 2–5 business days (placeholder)</li>
+          <li><strong>Express delivery:</strong> 1–2 business days (placeholder)</li>
+          <li><strong>Tracking:</strong> available after order is processed</li>
+        </ul>
+        <p class="muted" style="margin-top:10px;">
+          This is a demo store flow. Delivery rules can be updated later.
+        </p>
+      </div>
+
+      <div class="panel" style="margin-top: 14px;">
+        <h3>Returns</h3>
+        <ul class="list">
+          <li>Returns accepted within <strong>14 days</strong> (placeholder)</li>
+          <li>Product must be unused and in original packaging</li>
+          <li>Refund method depends on the chosen payment option</li>
+        </ul>
+      </div>
+
+      <div class="panel" style="margin-top: 14px;">
+        <h3>Damaged or wrong item</h3>
+        <p class="muted">
+          If your item arrives damaged or incorrect, contact us and include your order number
+          and a photo (feature coming soon). We’ll fix it.
+        </p>
+      </div>
+
+      <div style="margin-top: 16px;">
+        <a class="btn btn--primary" href="{% url 'catalog' %}">Browse products</a>
+        <a class="btn btn--ghost" href="{% url 'contact' %}">Contact us</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

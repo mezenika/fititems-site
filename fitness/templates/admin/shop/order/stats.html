@@ -1,0 +1,110 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block content %}
+  <div class="module">
+    <h1 style="margin-bottom:12px;">Order Statistics</h1>
+
+    <div class="module" style="padding:12px;">
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(180px,1fr));gap:12px;">
+        <div class="module" style="padding:12px;">
+          <div style="color:#666;">Total orders</div>
+          <div style="font-size:24px;font-weight:800;">{{ total_orders }}</div>
+        </div>
+        <div class="module" style="padding:12px;">
+          <div style="color:#666;">Total revenue</div>
+          <div style="font-size:24px;font-weight:800;">{{ total_revenue }}</div>
+        </div>
+        <div class="module" style="padding:12px;">
+          <div style="color:#666;">Orders (30d)</div>
+          <div style="font-size:24px;font-weight:800;">{{ orders_30 }}</div>
+        </div>
+        <div class="module" style="padding:12px;">
+          <div style="color:#666;">Avg check</div>
+          <div style="font-size:24px;font-weight:800;">{{ avg_check|floatformat:2 }}</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;color:#666;">
+        Revenue (30d): <strong>{{ revenue_30 }}</strong>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;">
+      <div class="module" style="padding:12px;">
+        <h2 style="margin-top:0;">By status</h2>
+        <table class="adminlist">
+          <thead><tr><th>Status</th><th>Count</th></tr></thead>
+          <tbody>
+            {% for row in by_status %}
+              <tr>
+                <td>{{ row.status }}</td>
+                <td>{{ row.count }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="2">No data</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="module" style="padding:12px;">
+        <h2 style="margin-top:0;">By payment</h2>
+        <table class="adminlist">
+          <thead><tr><th>Method</th><th>Count</th></tr></thead>
+          <tbody>
+            {% for row in by_payment %}
+              <tr>
+                <td>{{ row.payment_method }}</td>
+                <td>{{ row.count }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="2">No data</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;">
+      <div class="module" style="padding:12px;">
+        <h2 style="margin-top:0;">Daily (last 14 days)</h2>
+        <table class="adminlist">
+          <thead><tr><th>Date</th><th>Orders</th><th>Revenue</th></tr></thead>
+          <tbody>
+            {% for d in daily %}
+              <tr>
+                <td>{{ d.day }}</td>
+                <td>{{ d.orders }}</td>
+                <td>{{ d.revenue }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="3">No data</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="module" style="padding:12px;">
+        <h2 style="margin-top:0;">Top products</h2>
+        <table class="adminlist">
+          <thead><tr><th>Title</th><th>Qty</th><th>Revenue</th></tr></thead>
+          <tbody>
+            {% for p in top_products %}
+              <tr>
+                <td>{{ p.title }}</td>
+                <td>{{ p.qty }}</td>
+                <td>{{ p.revenue }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="3">No data</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p style="margin-top:16px;">
+      <a class="button" href="../">← Back to orders</a>
+    </p>
+  </div>
+{% endblock %}

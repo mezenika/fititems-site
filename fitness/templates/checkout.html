@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h2 class="section__title">Checkout</h2>
+
+    <div class="checkout">
+      <form method="post" class="panel">
+        {% csrf_token %}
+
+        <h3>Contact</h3>
+
+        <div class="formrow">
+          <label>Full name</label>
+          {{ form.full_name }}
+          {% for e in form.full_name.errors %}<div class="err">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="formrow">
+          <label>Phone</label>
+          {{ form.phone }}
+          {% for e in form.phone.errors %}<div class="err">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="formrow">
+          <label>Email</label>
+          {{ form.email }}
+          {% for e in form.email.errors %}<div class="err">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="checkout__block">
+          <h3>Delivery</h3>
+          {{ form.delivery_method }}
+          {% for e in form.delivery_method.errors %}<div class="err">{{ e }}</div>{% endfor %}
+        </div>
+
+        <h3>Address</h3>
+
+        <div class="formrow">
+          <label>Country</label>
+          {{ form.country }}
+          {% for e in form.country.errors %}<div class="err">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="formrow">
+          <label>City</label>
+          {{ form.city }}
+          {% for e in form.city.errors %}<div class="err">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="formrow">
+          <label>Address</label>
+          {{ form.address_line }}
+          {% for e in form.address_line.errors %}<div class="err">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="formrow">
+          <label>Postal code</label>
+          {{ form.postal_code }}
+          {% for e in form.postal_code.errors %}<div class="err">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="formrow">
+          <label>Notes (optional)</label>
+          {{ form.notes }}
+          {% for e in form.notes.errors %}<div class="err">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="checkout__block">
+          <h3>Payment</h3>
+          {{ form.payment_method }}
+          {% for e in form.payment_method.errors %}<div class="err">{{ e }}</div>{% endfor %}
+
+          <div id="cardFields" class="card-fields" hidden>
+            <div class="formrow">
+              <label>Card number</label>
+              {{ form.card_number }}
+              {% for e in form.card_number.errors %}<div class="err">{{ e }}</div>{% endfor %}
+            </div>
+
+            <div class="grid2">
+              <div class="formrow">
+                <label>MM/YY</label>
+                {{ form.card_exp }}
+                {% for e in form.card_exp.errors %}<div class="err">{{ e }}</div>{% endfor %}
+              </div>
+
+              <div class="formrow">
+                <label>CVC</label>
+                {{ form.card_cvc }}
+                {% for e in form.card_cvc.errors %}<div class="err">{{ e }}</div>{% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {% if form.non_field_errors %}
+          <div class="err">
+            {% for e in form.non_field_errors %}{{ e }}{% endfor %}
+          </div>
+        {% endif %}
+
+        <div class="checkout__actions">
+          <button class="btn btn--primary" type="submit">Place order</button>
+          <a class="btn btn--ghost" href="{% url 'cart' %}">Back to cart</a>
+        </div>
+      </form>
+
+      <aside class="panel checkout__summary">
+        <h3>Summary</h3>
+
+        <div class="summary-list">
+          {% for ci in cart_items %}
+            <div class="summary-row">
+              <div>
+                <div class="summary-title">{{ ci.product.title }}</div>
+                <div class="muted">{{ ci.quantity }} × {{ ci.product.final_price|floatformat:2 }} $</div>
+              </div>
+              <strong>{{ ci.product.final_price|floatformat:2 }} $</strong>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="summary-total">
+          <span>Total</span>
+          <strong>{{ total|floatformat:2 }} $</strong>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

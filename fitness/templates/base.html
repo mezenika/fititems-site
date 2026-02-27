@@ -1,0 +1,136 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}FitStore{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <link rel="icon" href="{% static 'favicon.ico' %}">
+  <script defer src="{% static 'js/app.js' %}"></script>
+</head>
+<body>
+  <div class="toast" id="toast" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="/">FitStore</a>
+
+      <form class="search" id="searchForm" action="/catalog/" method="get" role="search">
+        <input class="search__input" id="searchInput" name="q" type="search" placeholder="Search products..." autocomplete="off" />
+        <button class="btn btn--ghost search__btn" type="submit">Search</button>
+        <div class="search__dropdown" id="searchDropdown" hidden></div>
+      </form>
+
+<nav class="nav nav--icons">
+
+  <!-- Account -->
+  <a class="nav__icon" href="{% url 'account' %}" aria-label="Account">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4.4 
+      0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/>
+    </svg>
+  </a>
+
+  <!-- Wishlist -->
+  <a class="nav__icon" href="/wishlist/" aria-label="Wishlist">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 21s-7-4.4-9.5-8A5.5 5.5 0 0 1 
+      12 5.5 5.5 5.5 0 0 1 21.5 13C19 16.6 
+      12 21 12 21z"/>
+    </svg>
+    <span class="badge" id="wishlistBadge">
+      {{ wishlist_count|default:0 }}
+    </span>
+  </a>
+
+  <!-- Cart -->
+  <a class="nav__icon" href="/cart/" aria-label="Cart">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M7 4h-2l-1 2v2h2l3.6 
+      7.6-1.3 2.4A1 1 0 0 0 9 
+      20h10v-2H9.4l1.1-2h6.5a2 
+      2 0 0 0 1.8-1.1L23 
+      6H6.4z"/>
+    </svg>
+    <span class="badge" id="cartBadge">
+      {{ cart_count|default:0 }}
+    </span>
+  </a>
+
+</nav>
+    </div>
+  </header>
+
+  <main class="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      
+      
+      <div>
+        <div class="footer__title">FitStore</div>
+        <p class="footer__text">Fitness gear, supplements, apparel — built for consistency.</p>
+      </div>
+
+      <div class="footer__links">
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        <a href="{% url 'delivery_returns' %}">Delivery & Returns</a>
+      </div>
+
+
+    <div class="footer__social">
+
+          <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 
+              5-5V7c0-2.8-2.2-5-5-5H7zm5 5.5A4.5 4.5 0 1 1 7.5 
+              12 4.5 4.5 0 0 1 12 7.5zm0 7.4A2.9 2.9 0 1 
+              0 9.1 12 2.9 2.9 0 0 0 12 14.9zm4.8-7.9a1.1 
+              1.1 0 1 1-1.1-1.1 1.1 1.1 0 0 1 1.1 1.1z"/>
+            </svg>
+          </a>
+
+          <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13 22v-9h3l1-4h-4V7c0-1.1.3-2 
+              2-2h2V1h-3c-3.3 0-5 2-5 5v3H6v4h3v9z"/>
+            </svg>
+          </a>
+
+          <a href="https://www.youtube.com/" target="_blank" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23 7s-.2-1.7-.8-2.4c-.8-.9-1.7-.9-2.1-1C17.2 
+              3 12 3 12 3h0s-5.2 0-8.1.2c-.4.1-1.3.1-2.1 
+              1C1.2 5.3 1 7 1 7S.8 9 .8 11v2c0 
+              2 .2 4 .2 4s.2 1.7.8 2.4c.8.9 1.9.9 
+              2.4 1C6.1 21 12 21 12 21s5.2 0 
+              8.1-.2c.4-.1 1.3-.1 2.1-1 .6-.7.8-2.4.8-2.4s.2-2 
+              .2-4v-2c0-2-.2-4-.2-4zM9.8 
+              15.5v-7l6.4 3.5-6.4 3.5z"/>
+            </svg>
+          </a>
+
+</div>
+    </div>
+  </footer>
+
+  <div class="copyright">
+  <div class="container copyright__inner">
+    <span>© {% now "Y" %} FitStore. All rights reserved.</span>
+    <div class="copyright__links">
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Service</a>
+    </div>
+  </div>
+</div>
+
+  <script>
+    window.__CSRF_TOKEN__ = "{{ csrf_token }}";
+    window.__IS_AUTH__ = {{ user.is_authenticated|yesno:"true,false" }};
+  </script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Catalog{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">
+        Catalog
+        {% if active_category %} — {{ active_category.name }}{% endif %}
+      </h2>
+      {% if q %}<span class="section__meta">Search: “{{ q }}”</span>{% endif %}
+    </div>
+
+    <div class="catalog">
+      <aside class="catalog__sidebar panel">
+        <div class="catalog__sideTitle">Categories</div>
+        <a class="catlink {% if not active_category %}is-active{% endif %}" href="{% url 'catalog' %}{% if q %}?q={{ q|urlencode }}{% endif %}">
+          All
+        </a>
+
+        {% for c in categories %}
+          <a
+            class="catlink {% if active_category and active_category.id == c.id %}is-active{% endif %}"
+            href="{% url 'catalog' %}?category={{ c.slug }}{% if q %}&q={{ q|urlencode }}{% endif %}"
+          >
+            {{ c.name }}
+          </a>
+        {% endfor %}
+      </aside>
+
+      <div class="catalog__main">
+        {% if not products %}
+          <div class="panel">No products found.</div>
+        {% else %}
+          <div class="grid">
+            {% for p in products %}
+            <article class="card" data-product-id="{{ p.id }}" data-stock="{{ p.stock_quantity }}">
+
+               <a href="{% url 'product_detail' p.id %}" class="card__imgLink">
+  {% if p.image %}
+    <div class="card__img">
+      <img src="{{ p.image.url }}" alt="{{ p.title }}">
+    </div>
+  {% else %}
+    <div class="card__img"></div>
+  {% endif %}
+</a>
+
+
+              <div class="card__body">
+                <div class="card__top">
+                  <h3 class="card__title">{{ p.title }}</h3>
+                  {% if p.discount_percent %}
+                    <span class="badge badge--hot">-{{ p.discount_percent }}%</span>
+                  {% endif %}
+                </div>
+
+                <p class="card__desc">{{ p.description|truncatechars:90 }}</p>
+
+                <div class="card__rating">
+                  <span class="stars" data-rating="{{ p.rating }}"></span>
+                  <span class="rating__text">{{ p.rating }}</span>
+                </div>
+
+                <div class="card__price">
+                  {% if p.discount_percent %}
+                    <span class="price price--new">{{ p.final_price|floatformat:2 }} $</span>
+                    <span class="price price--old">{{ p.price|floatformat:2 }} $</span>
+                  {% else %}
+                    <span class="price">{{ p.price|floatformat:2 }} $</span>
+                  {% endif %}
+                </div>
+                <div class="card__stock {% if p.stock_quantity == 0 %}is-out{% endif %}">
+                  {% if p.stock_quantity > 0 %}
+                    In stock: {{ p.stock_quantity }}
+                  {% else %}
+                    Out of stock
+                  {% endif %}
+                </div>
+
+                <div class="card__actions">
+                  <button
+                      class="btn btn--primary js-add-cart"
+                      type="button"
+                      {% if p.stock_quantity == 0 %}disabled{% endif %}
+                    >
+                      {% if p.stock_quantity == 0 %}Out of stock{% else %}Buy{% endif %}
+                    </button>
+
+                  <button
+                    class="btn btn--ghost js-wishlist"
+                    type="button"
+                    aria-pressed="{% if p.id in wishlist_ids %}true{% else %}false{% endif %}"
+                    data-in-wishlist="{% if p.id in wishlist_ids %}1{% else %}0{% endif %}"
+                  >
+                    {% if p.id in wishlist_ids %}♥️ Wishlisted{% else %}♡ Wishlist{% endif %}
+                  </button>
+                </div>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

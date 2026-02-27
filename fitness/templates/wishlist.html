@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Wishlist{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h2 class="section__title">My Wishlist</h2>
+
+    {% if not items %}
+      <div class="panel">Your wishlist is empty.</div>
+    {% else %}
+      <div class="wishlist-grid">
+        {% for item in items %}
+          <article class="card" data-product-id="{{ item.product.id }}">
+
+            <a href="{% url 'product_detail' item.product.id %}" class="card__imgLink">
+              {% if item.product.image %}
+                <div class="card__img">
+                  <img src="{{ item.product.image.url }}" alt="{{ item.product.title }}">
+                </div>
+              {% else %}
+                <div class="card__img"></div>
+              {% endif %}
+            </a>
+
+            <div class="card__body">
+              <h3 class="card__title">
+                <a href="{% url 'product_detail' item.product.id %}">
+                  {{ item.product.title }}
+                </a>
+              </h3>
+
+              <div class="card__price">
+                {% if item.product.discount_percent %}
+                  <span class="price price--new">{{ item.product.final_price|floatformat:2 }} $</span>
+                  <span class="price price--old">{{ item.product.price|floatformat:2 }} $</span>
+                {% else %}
+                  <span class="price">{{ item.product.price|floatformat:2 }} $</span>
+                {% endif %}
+              </div>
+
+              <div class="card__actions">
+                <button type="button" class="btn btn--primary js-add-cart">Buy</button>
+
+                <button
+                  type="button"
+                  class="btn btn--ghost js-remove-wishlist"
+                  data-item-id="{{ item.id }}"
+                >
+                  Remove
+                </button>
+              </div>
+            </div>
+
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

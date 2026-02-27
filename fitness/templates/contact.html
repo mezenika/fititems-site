@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Contact — FitStore{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width: 980px;">
+    <div class="panel">
+      <h1 class="section__title">Contact</h1>
+
+      <p class="muted" style="margin-top: 10px;">
+        Need help with an order, delivery, or product question? Reach us using the info below.
+      </p>
+
+      <div class="about-grid" style="margin-top: 18px;">
+        <div class="panel">
+          <h3>Support</h3>
+          <div class="muted">
+            <div><strong>Email:</strong> support@fitstore.local (placeholder)</div>
+            <div style="margin-top:6px;"><strong>Hours:</strong> Mon–Fri, 10:00–18:00</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Business</h3>
+          <div class="muted">
+            <div><strong>Partnerships:</strong> business@fitstore.local (placeholder)</div>
+            <div style="margin-top:6px;"><strong>Address:</strong> Bucharest, RO (placeholder)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top: 18px;">
+        <h3>Quick tips</h3>
+        <ul class="list">
+          <li>Include your <strong>order number</strong> if you already placed an order</li>
+          <li>Describe the issue clearly</li>
+          <li>For damaged items, attach photos (feature coming soon)</li>
+        </ul>
+      </div>
+
+      <div style="margin-top: 16px;">
+        <a class="btn btn--primary" href="{% url 'home' %}">Back to home</a>
+        <a class="btn btn--ghost" href="{% url 'delivery_returns' %}">Delivery & Returns</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

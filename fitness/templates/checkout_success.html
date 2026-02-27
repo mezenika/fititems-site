@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Order placed{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:760px;">
+    <div class="panel">
+      <h2 class="section__title">✅ Order placed</h2>
+      <p class="muted">Order #{{ order.id }} — {{ order.get_status_display }} — {{ order.total_amount|floatformat:2 }} $</p>
+
+      <h3>Delivery</h3>
+      <p>{{ order.full_name }} · {{ order.phone }}</p>
+      <p>{{ order.city }}, {{ order.address_line }}</p>
+
+      <h3>Payment</h3>
+      <p>{{ order.get_payment_method_display }}</p>
+
+      <div style="margin-top:14px;">
+        <a class="btn btn--primary" href="{% url 'catalog' %}">Continue shopping</a>
+        <a class="btn btn--ghost" href="{% url 'account' %}">Go to account</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}My Account{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h2 class="section__title">My Account</h2>
+
+    <div class="account">
+      
+      <!-- Contact Info -->
+      <div class="panel">
+  <h3>Contact Information</h3>
+
+  <form method="post" class="account-form">
+    {% csrf_token %}
+
+    <div class="formrow">
+  <label>Email</label>
+  <input type="email" value="{{ user.email }}" disabled>
+</div>
+
+    <div class="formrow">
+      <label>First name</label>
+      {{ form.first_name }}
+    </div>
+
+    <div class="formrow">
+      <label>Last name</label>
+      {{ form.last_name }}
+    </div>
+
+    <div class="formrow">
+      <label>Phone</label>
+      {{ form.phone }}
+    </div>
+
+    <div class="formrow">
+      <label>Country</label>
+      {{ form.country }}
+    </div>
+
+    <div class="formrow">
+      <label>City</label>
+      {{ form.city }}
+    </div>
+
+    <div class="formrow">
+      <label>Address</label>
+      {{ form.address_line }}
+    </div>
+
+    <div class="formrow">
+      <label>Postal code</label>
+      {{ form.postal_code }}
+    </div>
+
+    <button type="submit" class="btn btn--primary">Save</button>
+  </form>
+</div>
+
+      <!-- Orders -->
+ <div class="panel">
+  <h3>Order History</h3>
+
+  {% if orders %}
+    <div class="orders">
+      {% for order in orders %}
+        <div class="orders__row">
+          <div>
+            <div class="orders__title">
+              <a href="{% url 'order_detail' order.id %}">Order #{{ order.id }}</a>
+            </div>
+            <div class="muted">{{ order.created_at|date:"Y-m-d H:i" }}</div>
+          </div>
+
+          <div class="orders__status badge">
+            {{ order.get_status_display }}
+          </div>
+
+          <div class="orders__total">
+            {{ order.total_amount|floatformat:2 }} $
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No orders yet.</p>
+  {% endif %}
+</div>
+
+      <!-- Wishlist -->
+      <div class="panel">
+        <h3>Wishlist</h3>
+        {% if wishlist %}
+          <ul>
+            {% for item in wishlist %}
+              <li>
+                {{ item.product.title }} — 
+                {{ item.product.final_price }}$
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>No wishlist items.</p>
+        {% endif %}
+      </div>
+
+      <!-- Promo Codes -->
+      <div class="panel">
+        <h3>Promo Codes</h3>
+        {% if promo_codes %}
+          <ul>
+            {% for promo in promo_codes %}
+              <li>
+                {{ promo.code }} — {{ promo.discount_percent }}% discount
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>No active promo codes.</p>
+        {% endif %}
+      </div>
+
+      <div class="panel account__logout">
+  <h3>Session</h3>
+
+  <form action="{% url 'logout' %}" method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn--danger">
+      Logout
+    </button>
+  </form>
+</div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}

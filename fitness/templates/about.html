@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}About — FitStore{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width: 980px;">
+    <div class="panel">
+      <h1 class="section__title">About FitStore</h1>
+
+      <p class="muted" style="margin-top: 10px;">
+        FitStore is a fitness e-commerce store focused on supplements, equipment, apparel and accessories —
+        curated for real progress. We keep it simple: quality products, clear pricing, fast delivery.
+      </p>
+
+      <div class="about-grid" style="margin-top: 18px;">
+        <div class="panel">
+          <h3>What we sell</h3>
+          <ul class="list">
+            <li>Supplements: whey, creatine, vitamins</li>
+            <li>Equipment: dumbbells, bands, kettlebells</li>
+            <li>Apparel: training basics</li>
+            <li>Accessories: bottles, straps, shakers</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3>Why people choose us</h3>
+          <ul class="list">
+            <li>Verified products only</li>
+            <li>Transparent discounts</li>
+            <li>Easy returns</li>
+            <li>Support via email (coming soon)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top: 18px;">
+        <h3>Delivery & returns</h3>
+        <p class="muted">
+          Delivery times and return policy will be published soon. For now this is a demo flow:
+          checkout works without payment gateway, and orders are visible in the admin panel.
+        </p>
+      </div>
+
+      <div style="margin-top: 16px;">
+        <a class="btn btn--primary" href="{% url 'catalog' %}">Browse products</a>
+        <a class="btn btn--ghost" href="{% url 'home' %}">Back to home</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

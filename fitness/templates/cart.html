@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Cart{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h2 class="section__title">Your Cart</h2>
+
+    {% if not items %}
+      <div class="panel">Your cart is empty.</div>
+    {% else %}
+      <div class="cart">
+        <div class="cart__items">
+          {% for item in items %}
+          <div class="cart__row"
+              data-item-id="{{ item.id }}"
+              data-product-id="{{ item.product_id }}"
+              data-stock="{{ item.stock }}">
+            
+            <div class="cart__info">
+              <div class="cart__title">{{ item.title }}</div>
+              <div class="cart__price">{{ item.price|floatformat:2 }} $</div>
+            </div>
+
+            <div class="cart__qty">
+              <button type="button" class="qty-btn js-decrease" aria-label="Decrease quantity">-</button>
+              <input type="number" min="1" value="{{ item.quantity }}" class="qty-input" inputmode="numeric">
+              <button type="button" class="qty-btn js-increase" aria-label="Increase quantity">+</button>
+            </div>
+
+            <div class="cart__line-total">
+              <span class="js-line-total">{{ item.line_total|floatformat:2 }}</span> $
+            </div>
+
+            <button type="button" class="btn btn--ghost js-remove">Remove</button>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="cart__summary panel">
+          <div class="cart__summary-row">
+            <span>Total</span>
+            <strong><span id="cartTotal">{{ total|floatformat:2 }}</span> $</strong>
+          </div>
+        <a class="btn btn--primary" href="{% url 'checkout' %}">Checkout</a>
+
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

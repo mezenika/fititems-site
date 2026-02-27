@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:520px;">
+    <h2 class="section__title">Register</h2>
+
+    <form method="post" class="panel">
+      {% csrf_token %}
+
+      <div class="formrow">
+        <label>Email</label>
+        {{ form.email }}
+        {% for e in form.email.errors %}<div class="err">{{ e }}</div>{% endfor %}
+      </div>
+
+      <div class="formrow">
+        <label>Password</label>
+        {{ form.password1 }}
+        {% for e in form.password1.errors %}<div class="err">{{ e }}</div>{% endfor %}
+      </div>
+
+      <div class="formrow">
+        <label>Repeat password</label>
+        {{ form.password2 }}
+        {% for e in form.password2.errors %}<div class="err">{{ e }}</div>{% endfor %}
+      </div>
+
+      {% if form.non_field_errors %}
+        <div class="err">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <button class="btn btn--primary" type="submit">Create account</button>
+      <a class="btn btn--ghost" href="{% url 'login' %}">I already have an account</a>
+    </form>
+  </div>
+</section>
+{% endblock %}

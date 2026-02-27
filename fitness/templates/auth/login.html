@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:520px;">
+    <h2 class="section__title">Login</h2>
+
+    <form method="post" class="panel">
+      {% csrf_token %}
+
+      <div class="formrow">
+        <label>Email</label>
+        {{ form.username }}
+        {% for e in form.username.errors %}<div class="err">{{ e }}</div>{% endfor %}
+      </div>
+
+      <div class="formrow">
+        <label>Password</label>
+        {{ form.password }}
+        {% for e in form.password.errors %}<div class="err">{{ e }}</div>{% endfor %}
+      </div>
+
+      {% if form.non_field_errors %}
+        <div class="err">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <button class="btn btn--primary" type="submit">Login</button>
+      <a class="btn btn--ghost" href="{% url 'register' %}">Create account</a>
+    </form>
+  </div>
+</section>
+{% endblock %}

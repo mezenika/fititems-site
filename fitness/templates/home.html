@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}FitStore — Fitness Shop{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <h1 class="hero__title">Train smarter. Recover better. Shop like a pro.</h1>
+      <p class="hero__subtitle">Supplements, equipment, and apparel — curated for real progress.</p>
+      <div class="hero__actions">
+<a class="btn btn--primary btn--cta" href="/catalog/">
+  🛒 Shop Now
+</a>        
+      </div>
+      <div class="hero__badges">
+        <span class="pill">Fast delivery</span>
+        <span class="pill">Verified products</span>
+        <span class="pill">Easy returns</span>
+      </div>
+    </div>
+    <div class="hero__art" aria-hidden="true">
+      <div class="hero__card">
+        <div class="hero__cardTitle">Today’s focus</div>
+        <div class="hero__cardText">Strength • Mobility • Recovery</div>
+      </div>
+      <div class="hero__grid"></div>
+    </div>
+  </div>
+</section>
+
+<section class="categories">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">Categories</h2>
+      <a class="link" href="/catalog/">All products →</a>
+    </div>
+
+    <div class="catgrid catgrid--rich">
+  <a class="cat2" href="/catalog/?category=supplements">
+    <span class="cat2__icon">💊</span>
+    <span class="cat2__title">Supplements</span>
+  </a>
+
+  <a class="cat2" href="/catalog/?category=equipment">
+    <span class="cat2__icon">🏋️</span>
+    <span class="cat2__title">Equipment</span>
+  </a>
+
+  <a class="cat2" href="/catalog/?category=apparel">
+    <span class="cat2__icon">👕</span>
+    <span class="cat2__title">Apparel</span>
+  </a>
+
+  <a class="cat2" href="/catalog/?category=accessories">
+    <span class="cat2__icon">🎒</span>
+    <span class="cat2__title">Accessories</span>
+  </a>
+</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">Featured products</h2>
+      <span class="section__meta">Fresh drops and best picks</span>
+    </div>
+
+    <div class="grid">
+      {% for p in featured_products %}
+      <article class="card" data-product-id="{{ p.id }}" data-stock="{{ p.stock_quantity }}">
+      <a href="{% url 'product_detail' p.id %}" class="card__imgLink">
+        {% if p.image %}
+          <div class="card__img">
+            <img src="{{ p.image.url }}" alt="{{ p.title }}">
+          </div>
+        {% else %}
+          <div class="card__img"></div>
+        {% endif %}
+      </a>
+
+
+
+        <div class="card__body">
+          <div class="card__top">
+            <h3 class="card__title">
+  <a href="{% url 'product_detail' p.id %}">
+    {{ p.title }}
+  </a>
+</h3>
+
+            {% if p.discount_percent %}
+              <span class="badge badge--hot">-{{ p.discount_percent }}%</span>
+            {% endif %}
+          </div>
+
+          <p class="card__desc">{{ p.description|truncatechars:90 }}</p>
+
+          <div class="card__rating" aria-label="Rating {{ p.rating }} out of 5">
+            <span class="stars" data-rating="{{ p.rating }}"></span>
+            <span class="rating__text">{{ p.rating }}</span>
+          </div>
+
+          <div class="card__price">
+            {% if p.discount_percent %}
+              <span class="price price--new">{{ p.final_price|floatformat:2 }} $</span>
+              <span class="price price--old">{{ p.price|floatformat:2 }} $</span>
+            {% else %}
+              <span class="price">{{ p.price|floatformat:2 }} $</span>
+            {% endif %}
+          </div>
+          <div class="card__stock {% if p.stock_quantity == 0 %}is-out{% endif %}">
+            {% if p.stock_quantity > 0 %}
+              In stock: {{ p.stock_quantity }}
+            {% else %}
+              Out of stock
+            {% endif %}
+          </div>
+
+          <div class="card__actions">
+            <button
+                class="btn btn--primary js-add-cart"
+                type="button"
+                {% if p.stock_quantity == 0 %}disabled{% endif %}
+              >
+                {% if p.stock_quantity == 0 %}Out of stock{% else %}Buy{% endif %}
+              </button>
+
+            <button
+              class="btn btn--ghost js-wishlist"
+              type="button"
+              aria-pressed="{% if p.id in wishlist_ids %}true{% else %}false{% endif %}"
+              data-in-wishlist="{% if p.id in wishlist_ids %}1{% else %}0{% endif %}"
+            >
+              {% if p.id in wishlist_ids %}♥ Wishlisted{% else %}♡ Wishlist{% endif %}
+            </button>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">Hot deals</h2>
+      <span class="section__meta">Big discounts, limited time energy</span>
+    </div>
+
+    <div class="deals" id="dealsSlider">
+      {% for p in hot_deals %}
+      <article class="deal" data-product-id="{{ p.id }}">
+        <div class="deal__badge">-{{ p.discount_percent }}%</div>
+<a href="{% url 'product_detail' p.id %}" class="card__imgLink">
+        {% if p.image %}
+          <div class="card__img">
+            <img src="{{ p.image.url }}" alt="{{ p.title }}">
+          </div>
+        {% else %}
+          <div class="card__img"></div>
+        {% endif %}
+      </a>        <div class="deal__info">
+          <div class="deal__title">{{ p.title }}</div>
+          <div class="deal__prices">
+            <span class="price price--new">{{ p.final_price|floatformat:2 }} $</span>
+            <span class="price price--old">{{ p.price|floatformat:2 }} $</span>
+          </div>
+          <button
+                class="btn btn--primary js-add-cart"
+                type="button"
+                {% if p.stock_quantity == 0 %}disabled{% endif %}
+              >
+                {% if p.stock_quantity == 0 %}Out of stock{% else %}Buy{% endif %}
+              </button>
+        </div>
+      </article>
+      {% empty %}
+      <div class="empty">No deals yet — seed products with discounts to see this section.</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

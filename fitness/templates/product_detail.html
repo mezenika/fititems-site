@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}{{ product.title }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+
+    <div class="breadcrumbs">
+      <a href="{% url 'home' %}">Home</a>
+      <span>›</span>
+      <a href="{% url 'catalog' %}">Catalog</a>
+      {% if product.category %}
+        <span>›</span>
+        <a href="{% url 'catalog' %}?category={{ product.category.slug }}">{{ product.category.name }}</a>
+      {% endif %}
+      <span>›</span>
+      <span class="breadcrumbs__current">{{ product.title }}</span>
+    </div>
+
+    <div class="product" data-product-id="{{ product.id }}" data-stock=""{{ product.stock_quantity }}"">
+      <div class="product__media panel">
+        {% if product.image %}
+          <img class="product__img" src="{{ product.image.url }}" alt="{{ product.title }}">
+        {% else %}
+          <div class="product__img product__img--placeholder" aria-hidden="true"></div>
+        {% endif %}
+      </div>
+
+      <div class="product__info">
+        <div class="product__head">
+          <h1 class="product__title">{{ product.title }}</h1>
+          {% if product.discount_percent %}
+            <span class="badge badge--hot">-{{ product.discount_percent }}%</span>
+          {% endif %}
+        </div>
+
+        <div class="product__rating">
+          <span class="stars" data-rating="{{ product.rating }}"></span>
+          <span class="rating__text">{{ product.rating }}</span>
+        </div>
+
+        <div class="product__price">
+          {% if product.discount_percent %}
+            <span class="price price--new">{{ product.final_price|floatformat:2 }} $</span>
+            <span class="price price--old">{{ product.price|floatformat:2 }} $</span>
+          {% else %}
+            <span class="price">{{ product.price|floatformat:2 }} $</span>
+          {% endif %}
+        </div>
+            <div class="product__stock">
+            {% if product.stock_quantity > 0 %}
+                <strong>In stock:</strong> <span id="productStock">{{ product.stock_quantity }}</span>
+            {% else %}
+                <strong class="out">Out of stock</strong>
+            {% endif %}
+            </div>
+
+        <div class="product__desc panel">
+          <h3>Description</h3>
+          <p>{{ product.description }}</p>
+        </div>
+
+        <div class="product__actions">
+          <button
+                class="btn btn--primary js-add-cart"
+                type="button"
+                {% if product.stock_quantity == 0 %}disabled{% endif %}
+                >
+                {% if product.stock_quantity == 0 %}Out of stock{% else %}Buy{% endif %}
+                </button>
+
+
+          <button
+            class="btn btn--ghost js-wishlist"
+            type="button"
+            aria-pressed="{% if in_wishlist %}true{% else %}false{% endif %}"
+            data-in-wishlist="{% if in_wishlist %}1{% else %}0{% endif %}"
+          >
+            {% if in_wishlist %}♥️ Wishlisted{% else %}♡ Wishlist{% endif %}
+          </button>
+
+          <a class="btn btn--ghost" href="{% url 'cart' %}">Go to cart</a>
+        </div>
+
+        <div class="product__meta">
+          {% if product.category %}
+            <div><strong>Category:</strong> {{ product.category.name }}</div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}
