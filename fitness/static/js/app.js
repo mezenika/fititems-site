@@ -363,3 +363,14 @@ console.log("APP JS LOADED");
   paymentRadios.forEach(r => r.addEventListener("change", refresh));
   refresh();
 })();
+
+(function () {
+  var btn = document.getElementById("themeToggle");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    var isLight = document.documentElement.getAttribute("data-theme") === "light";
+    var next = isLight ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+  });
+})();
